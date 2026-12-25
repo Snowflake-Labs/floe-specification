@@ -21,13 +21,13 @@ public interface FloeStream extends FloeInstance{
     /**
      * Returns true if and only if the stream has successfully processed a complete FLOE ciphertext.
      * In the case of encryption, this happens after a final segment has been produced.
-     * In the case of decryption, this happens after a final segment has been sucessfully decrypted.
+     * In the case of decryption, this happens after a final segment has been successfully decrypted.
      */
     boolean isDone();
 
     /**
      * In the case of encryption, this will result in a final segment being produced and the stream being closed.
-     * In the case of encryption, this will throw an {@link IOException} if the ciphertext has been truncated.
+     * In the case of decryption, this will throw an {@link IOException} if the ciphertext has been truncated.
      * This method will <em>not</em> close the underlying stream.
      */
     void close() throws IOException;
